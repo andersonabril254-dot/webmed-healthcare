@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Webmed Healthcare | Salud a tu alcance</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #eef2f7;
+            color: #1a2c3e;
+            line-height: 1.5;
+        }
+
+        /* Layout principal */
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        .main-header {
+            background: linear-gradient(135deg, #0b3b5f 0%, #1b5a7a 100%);
+            color: white;
+            padding: 1.2rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .logo-area h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .logo-area p {
+            font-size: 0.8rem;
+            opacity: 0.85;
+        }
+        .user-welcome {
+            background: rgba(255,255,255,0.15);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .user-welcome i {
+            margin-right: 8px;
+        }
+
+        /* Navegación principal */
+        .nav-tabs {
+            background: white;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.2rem;
+            padding: 0.75rem 1.5rem;
+            border-bottom: 1px solid #dce5ec;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+        }
+        .nav-btn {
+            background: transparent;
+            border: none;
+            padding: 0.6rem 1.3rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 40px;
+            color: #2c4b66;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-btn i {
+            font-size: 1rem;
+        }
+        .nav-btn:hover {
+            background: #e6f0f9;
+            color: #0f5b8c;
+        }
+        .nav-btn.active {
+            background: #0b3b5f;
+            color: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Contenido principal */
+        .page-content {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .page {
+            display: none;
+            animation: fade 0.25s ease;
+        }
+        .page.active-page {
+            display: block;
+        }
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* Tarjetas, grids */
+        .section-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #0f3b4f;
+            border-left: 5px solid #2c9cd4;
+            padding-left: 1rem;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 2rem;
+        }
+        .medicine-card, .insurance-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #e2edf2;
+        }
+        .medicine-card:hover, .insurance-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 28px rgba(0,0,0,0.1);
+        }
+        .medicine-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #134b6b;
+        }
+        .medicine-desc {
+            font-size: 0.85rem;
+            color: #4a627a;
+            margin: 8px 0;
+        }
+        .medicine-price {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: #1d7e3c;
+            margin: 10px 0;
+        }
+        .btn-add, .btn-buy, .btn-select, .btn-pay {
+            background: #1b6d8a;
+            border: none;
+            color: white;
+            padding: 10px 0;
+            width: 100%;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-add:hover, .btn-buy:hover, .btn-select:hover, .btn-pay:hover {
+            background: #0f4c6b;
+        }
+        .cart-summary {
+            background: #f8fafd;
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border: 1px solid #cde3ed;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #dce5ec;
+        }
+        .total-row {
+            font-weight: 800;
+            font-size: 1.3rem;
+            margin-top: 1rem;
+        }
+        .empty-cart {
+            color: #6c86a3;
+            text-align: center;
+            padding: 2rem;
+        }
+        .doctor-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .doctor-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .badge {
+            background: #e1f0fa;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .payment-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .payment-modal.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-card {
+            background: white;
+            max-width: 450px;
+            width: 90%;
+            border-radius: 32px;
+            padding: 2rem;
+            text-align: center;
+        }
+        .modal-card input {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 40px;
+        }
+        .info-text {
+            background: #d9f0f5;
+            padding: 1rem;
+            border-radius: 20px;
+            margin: 1rem 0;
+        }
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: #6b8aa8;
+            font-size: 0.8rem;
+            border-top: 1px solid #d0e0ea;
+        }
+        @media (max-width: 700px) {
+            .nav-tabs { justify-content: center; }
+            .page-content { padding: 1rem; }
+        }
+        button:active { transform: scale(0.97);}
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <header class="main-header">
+        <div class="logo-area">
+            <h1><i class="fas fa-hospital-user"></i> Webmed Healthcare</h1>
+            <p>Asistencia médica instantánea · Calidad y tecnología</p>
+        </div>
+        <div class="user-welcome">
+            <i class="fas fa-user-circle"></i> Ana García (Paciente)
+        </div>
+    </header>
+
+    <!-- Barra navegación funcional basada en el caso: finanzas, salud A-Z, recursos, medicamentos, noticias, pago/feedback -->
+    <div class="nav-tabs">
+        <button class="nav-btn" data-page="dashboard"><i class="fas fa-home"></i> Inicio</button>
+        <button class="nav-btn" data-page="healthAZ"><i class="fas fa-book-medical"></i> Salud A-Z</button>
+        <button class="nav-btn" data-page="resources"><i class="fas fa-stethoscope"></i> Recursos</button>
+        <button class="nav-btn" data-page="drugs"><i class="fas fa-pills"></i> Farmacia</button>
+        <button class="nav-btn" data-page="insurance"><i class="fas fa-shield-alt"></i> Seguros</button>
+        <button class="nav-btn" data-page="checkout"><i class="fas fa-shopping-cart"></i> Carrito/Pago</button>
+        <button class="nav-btn" data-page="feedback"><i class="fas fa-comment-dots"></i> Opiniones</button>
+    </div>
+
+    <div class="page-content">
+        <!-- PÁGINA INICIO (Dashboard) -->
+        <div id="dashboard" class="page active-page">
+            <div class="section-title"><i class="fas fa-hand-holding-heart"></i> Bienvenido a Webmed</div>
+            <div class="card-grid">
+                <div class="medicine-card"><i class="fas fa-clock" style="font-size:2rem; color:#1b6d8a;"></i><h3>Doctores en línea</h3><p>Consulta con especialistas 24/7 desde cualquier lugar.</p></div>
+                <div class="medicine-card"><i class="fas fa-truck"></i><h3>Medicina a domicilio</h3><p>Recibe tus medicamentos en la puerta de tu casa.</p></div>
+                <div class="medicine-card"><i class="fas fa-newspaper"></i><h3>Boletín de concientización</h3><p>Infórmate sobre campañas, donaciones y seminarios.</p></div>
+                <div class="medicine-card"><i class="fas fa-hand-holding-usd"></i><h3>Planes de seguro</h3><p>Compara y elige el mejor plan para tu familia.</p></div>
+            </div>
+            <div class="info-text"><i class="fas fa-info-circle"></i> Webmed permite registro, login, compra de seguros y medicamentos, localización de médicos y más. ¡Selecciona "Farmacia" para agregar productos al carrito y pagar!</div>
+        </div>
+
+        <!-- SALUD A-Z: enfermedades y síntomas -->
+        <div id="healthAZ" class="page">
+            <div class="section-title"><i class="fas fa-notes-medical"></i> Enciclopedia Salud A-Z</div>
+            <div class="card-grid">
+                <div class="medicine-card"><h3>Diabetes</h3><p>Síntomas: sed excesiva, micción frecuente, fatiga.</p><span class="badge">Prevención</span></div>
+                <div class="medicine-card"><h3>Hipertensión</h3><p>Dolores de cabeza, mareos, visión borrosa.</p><span class="badge">Riesgo cardiovascular</span></div>
+                <div class="medicine-card"><h3>Asma</h3><p>Dificultad respiratoria, tos, sibilancias.</p><span class="badge">Tratamiento preventivo</span></div>
+                <div class="medicine-card"><h3>Migraña</h3><p>Dolor pulsátil, náuseas, sensibilidad a la luz.</p><span class="badge">Neurología</span></div>
+            </div>
+        </div>
+
+        <!-- RECURSOS: síntomas checker, calculadora salud, localizar médico, ambulancia -->
+        <div id="resources" class="page">
+            <div class="section-title"><i class="fas fa-chalkboard-user"></i> Recursos médicos</div>
+            <div class="card-grid">
+                <div class="medicine-card"><i class="fas fa-stethoscope"></i><h3>Comprobador de síntomas</h3><p>Evaluación preliminar de síntomas comunes.</p><button class="btn-add" id="demoSymptomBtn">Probar demo</button></div>
+                <div class="medicine-card"><i class="fas fa-calculator"></i><h3>Calculadora de salud (IMC)</h3><p>Calcula tu índice de masa corporal.</p><button class="btn-add" id="bmiCalculatorBtn">Calcular IMC</button></div>
+                <div class="medicine-card"><i class="fas fa-map-marker-alt"></i><h3>Encontrar doctor por ubicación</h3><p>Médicos cerca de Bogotá, Medellín, etc.</p><button class="btn-add" id="findDoctorBtn">Mostrar doctores</button></div>
+                <div class="medicine-card"><i class="fas fa-ambulance"></i><h3>Ambulancia / Emergencia</h3><p>Contacto inmediato: línea 123 Salud</p><button class="btn-add" id="ambulanceBtn">Llamar ahora (simulación)</button></div>
+            </div>
+            <div id="dynamicResourceResult" class="cart-summary" style="margin-top:1rem;"></div>
+        </div>
+
+        <!-- FARMACIA (Drugs & supplements) - medicamentos para agregar al carrito -->
+        <div id="drugs" class="page">
+            <div class="section-title"><i class="fas fa-capsules"></i> Medicamentos a domicilio</div>
+            <div class="card-grid" id="medicinesGrid"></div>
+        </div>
+
+        <!-- SEGUROS (Insurance) -->
+        <div id="insurance" class="page">
+            <div class="section-title"><i class="fas fa-file-invoice-dollar"></i> Planes de seguro médico</div>
+            <div class="card-grid" id="insuranceGrid"></div>
+        </div>
+
+        <!-- CARRITO / PAGO (checkout) -->
+        <div id="checkout" class="page">
+            <div class="section-title"><i class="fas fa-shopping-cart"></i> Tu orden y pago</div>
+            <div id="cartContainer" class="cart-summary"></div>
+            <button id="proceedPaymentBtn" class="btn-pay" style="width:auto; margin-top:1rem; padding:12px 28px;"><i class="fas fa-credit-card"></i> Proceder al pago</button>
+        </div>
+
+        <!-- FEEDBACK -->
+        <div id="feedback" class="page">
+            <div class="section-title"><i class="fas fa-star"></i> Comentarios y sugerencias</div>
+            <div class="cart-summary">
+                <textarea id="feedbackText" rows="3" style="width:100%; border-radius:24px; padding:12px; border:1px solid #ccc;" placeholder="Escribe tu opinión sobre Webmed..."></textarea>
+                <button id="sendFeedbackBtn" class="btn-add" style="margin-top:1rem;">Enviar opinión</button>
+                <div id="feedbackList" style="margin-top:1.5rem; border-top:1px solid #ccc; padding-top:1rem;"><strong>Opiniones recientes:</strong><ul id="userFeedbackList"></ul></div>
+            </div>
+        </div>
+    </div>
+    <footer>© 2026 Webmed Healthcare - Atención instantánea, calidad asegurada. | Doctores online · Seguros · Medicamentos a domicilio</footer>
+</div>
+
+<!-- Modal pago -->
+<div id="paymentModal" class="payment-modal">
+    <div class="modal-card">
+        <i class="fas fa-credit-card" style="font-size: 2.5rem; color:#1b6d8a;"></i>
+        <h3>Finalizar compra</h3>
+        <p>Total a pagar: <strong id="modalTotalAmount">$0</strong></p>
+        <input type="text" id="cardNumber" placeholder="Número de tarjeta" value="4242 4242 4242 4242">
+        <input type="text" id="cardName" placeholder="Nombre titular" value="ANA GARCIA">
+        <button id="confirmPaymentBtn" class="btn-pay">Confirmar pago <i class="fas fa-check-circle"></i></button>
+        <button id="closeModalBtn" style="background:#aaa; margin-top:8px;" class="btn-add">Cancelar</button>
+    </div>
+</div>
+
+<script>
+    // ----------------------------- DATA MODEL ---------------------------------
+    // Medicamentos disponibles (farmacia)
+    const medicines = [
+        { id: 1, name: "Paracetamol 500mg", desc: "Alivio del dolor y fiebre.", price: 8.99 },
+        { id: 2, name: "Ibuprofeno 400mg", desc: "Antiinflamatorio, dolor muscular.", price: 12.50 },
+        { id: 3, name: "Amoxicilina 500mg", desc: "Antibiótico de amplio espectro.", price: 15.30 },
+        { id: 4, name: "Omeprazol 20mg", desc: "Protección estomacal.", price: 10.20 },
+        { id: 5, name: "Vitamina C 1000mg", desc: "Refuerzo inmunológico.", price: 9.40 }
+    ];
+
+    // Planes de seguro
+    const insurances = [
+        { id: 101, name: "Plan Básico Salud", coverage: "Consulta general, exámenes básicos", price: 45.00 },
+        { id: 102, name: "Plan Familiar Plus", coverage: "Cobertura dental, especialistas", price: 89.90 },
+        { id: 103, name: "Plan Premium", coverage: "Internacional, hospitalización total", price: 149.00 }
+    ];
+
+    // Carrito de compras (medicamentos + seguros)
+    let cart = []; // cada item { type, id, name, price, details }
+
+    // Funciones de persistencia en localStorage (para mantener carrito)
+    function saveCart() { localStorage.setItem('webmedCart', JSON.stringify(cart)); }
+    function loadCart() {
+        const saved = localStorage.getItem('webmedCart');
+        if(saved) {
+            try {
+                cart = JSON.parse(saved);
+            } catch(e) { cart = []; }
+        } else cart = [];
+        renderCart();
+    }
+    function addToCart(itemType, itemObject) {
+        cart.push({
+            type: itemType,
+            id: itemObject.id,
+            name: itemObject.name,
+            price: itemObject.price,
+            desc: itemObject.desc || itemObject.coverage || ''
+        });
+        saveCart();
+        renderCart();
+        showToast(`✓ ${itemObject.name} agregado al carrito`);
+    }
+
+    function removeFromCart(index) {
+        const removed = cart[index];
+        cart.splice(index,1);
+        saveCart();
+        renderCart();
+        showToast(`✖ Eliminado: ${removed.name}`);
+    }
+
+    function getCartTotal() {
+        return cart.reduce((sum, item) => sum + item.price, 0).toFixed(2);
+    }
+
+    function renderCart() {
+        const cartDiv = document.getElementById('cartContainer');
+        if(!cartDiv) return;
+        if(cart.length === 0) {
+            cartDiv.innerHTML = `<div class="empty-cart"><i class="fas fa-basket-shopping"></i> El carrito está vacío. Agrega medicamentos o seguros desde "Farmacia" o "Seguros".</div>`;
+            return;
+        }
+        let html = `<div><strong>🛒 Artículos en tu pedido:</strong></div>`;
+        cart.forEach((item, idx) => {
+            html += `<div class="cart-item">
+                        <div><i class="fas ${item.type === 'medicine' ? 'fa-pills' : 'fa-file-invoice'}"></i> ${item.name} (${item.type === 'medicine' ? 'Medicamento' : 'Seguro'})<br><small>${item.desc ? item.desc.substring(0,50) : ''}</small></div>
+                        <div><strong>$${item.price.toFixed(2)}</strong> <button class="remove-item" data-index="${idx}" style="background:#c93a3a; border:none; color:white; border-radius:30px; padding:4px 10px; margin-left:12px; cursor:pointer;"><i class="fas fa-trash-alt"></i></button></div>
+                     </div>`;
+        });
+        html += `<div class="total-row">Total: $${getCartTotal()}</div>`;
+        cartDiv.innerHTML = html;
+        document.querySelectorAll('.remove-item').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = parseInt(btn.getAttribute('data-index'));
+                removeFromCart(idx);
+            });
+        });
+    }
+
+    // renderizar medicamentos
+    function renderMedicines() {
+        const grid = document.getElementById('medicinesGrid');
+        if(!grid) return;
+        grid.innerHTML = medicines.map(med => `
+            <div class="medicine-card">
+                <div class="medicine-name">${med.name}</div>
+                <div class="medicine-desc">${med.desc}</div>
+                <div class="medicine-price">$${med.price.toFixed(2)}</div>
+                <button class="btn-add add-medicine" data-id="${med.id}"><i class="fas fa-cart-plus"></i> Agregar al carrito</button>
+            </div>
+        `).join('');
+        document.querySelectorAll('.add-medicine').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.getAttribute('data-id'));
+                const medicine = medicines.find(m => m.id === id);
+                if(medicine) addToCart('medicine', medicine);
+            });
+        });
+    }
+
+    function renderInsurances() {
+        const grid = document.getElementById('insuranceGrid');
+        if(!grid) return;
+        grid.innerHTML = insurances.map(ins => `
+            <div class="insurance-card">
+                <div class="medicine-name">${ins.name}</div>
+                <div class="medicine-desc">${ins.coverage}</div>
+                <div class="medicine-price">$${ins.price.toFixed(2)} / mes</div>
+                <button class="btn-add add-insurance" data-id="${ins.id}"><i class="fas fa-shield-alt"></i> Contratar plan</button>
+            </div>
+        `).join('');
+        document.querySelectorAll('.add-insurance').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.getAttribute('data-id'));
+                const insurance = insurances.find(i => i.id === id);
+                if(insurance) addToCart('insurance', insurance);
+            });
+        });
+    }
+
+    // --- notificaciones toast simple
+    function showToast(msg) {
+        let toast = document.createElement('div');
+        toast.innerText = msg;
+        toast.style.position = 'fixed';
+        toast.style.bottom = '20px';
+        toast.style.right = '20px';
+        toast.style.backgroundColor = '#1b6d8a';
+        toast.style.color = 'white';
+        toast.style.padding = '12px 24px';
+        toast.style.borderRadius = '40px';
+        toast.style.zIndex = '9999';
+        toast.style.fontWeight = 'bold';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+    }
+
+    // navegación entre páginas
+    function initNavigation() {
+        const btns = document.querySelectorAll('.nav-btn');
+        const pages = document.querySelectorAll('.page');
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const pageId = btn.getAttribute('data-page');
+                pages.forEach(page => page.classList.remove('active-page'));
+                const activePage = document.getElementById(pageId);
+                if(activePage) activePage.classList.add('active-page');
+                btns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                // al mostrar checkout actualizar carrito
+                if(pageId === 'checkout') renderCart();
+                if(pageId === 'drugs') renderMedicines();
+                if(pageId === 'insurance') renderInsurances();
+            });
+        });
+        // default active
+        document.querySelector('.nav-btn[data-page="dashboard"]').classList.add('active');
+    }
+
+    // lógica de recursos demo
+    function initResources() {
+        const symptomBtn = document.getElementById('demoSymptomBtn');
+        const bmiBtn = document.getElementById('bmiCalculatorBtn');
+        const doctorBtn = document.getElementById('findDoctorBtn');
+        const ambulanceBtn = document.getElementById('ambulanceBtn');
+        const resultDiv = document.getElementById('dynamicResourceResult');
+        if(symptomBtn) symptomBtn.onclick = () => { resultDiv.innerHTML = '<div class="info-text"><i class="fas fa-head-side-cough"></i> Comprobador: según sus síntomas (fiebre y tos), podría ser resfriado común. Consulte a un médico.</div>'; };
+        if(bmiBtn) bmiBtn.onclick = () => { let weight = prompt("Ingrese su peso (kg):", "70"); let height = prompt("Ingrese altura (m):", "1.70"); if(weight && height) { let bmi = (weight/(height*height)).toFixed(1); resultDiv.innerHTML = `<div class="info-text">Su IMC es ${bmi}. ${bmi<18.5?'Bajo peso':bmi<25?'Normal':bmi<30?'Sobrepeso':'Obesidad'}.</div>`; } };
+        if(doctorBtn) doctorBtn.onclick = () => { resultDiv.innerHTML = `<div class="doctor-list"><div class="doctor-card"><span>🏥 Dra. Laura Méndez - Clínica del Norte</span><span class="badge">Disponible hoy</span></div><div class="doctor-card"><span>🏥 Dr. Carlos Rojas - Centro Médico SaludTotal</span><span class="badge">A 2km</span></div></div>`; };
+        if(ambulanceBtn) ambulanceBtn.onclick = () => { alert("🚑 Línea de emergencias: 123. Unidad médica en camino (simulación)."); };
+    }
+
+    // feedback
+    let feedbacks = [];
+    function renderFeedbacks() {
+        const list = document.getElementById('userFeedbackList');
+        if(list) list.innerHTML = feedbacks.map(f => `<li><i class="fas fa-user"></i> ${f}</li>`).join('');
+    }
+    function initFeedback() {
+        const sendBtn = document.getElementById('sendFeedbackBtn');
+        const textarea = document.getElementById('feedbackText');
+        if(sendBtn) sendBtn.onclick = () => {
+            const msg = textarea.value.trim();
+            if(msg) { feedbacks.unshift(msg); if(feedbacks.length>5) feedbacks.pop(); renderFeedbacks(); textarea.value = ''; showToast('Gracias por tu opinión'); }
+            else showToast('Escribe un comentario');
+        };
+        renderFeedbacks();
+    }
+
+    // Proceso de pago
+    let paymentModal = document.getElementById('paymentModal');
+    function openPaymentModal() {
+        if(cart.length === 0) { showToast("❌ Carrito vacío. Agrega medicamentos o seguros primero."); return; }
+        const total = getCartTotal();
+        document.getElementById('modalTotalAmount').innerText = `$${total}`;
+        paymentModal.classList.add('active');
+    }
+    function closeModal() { paymentModal.classList.remove('active'); }
+    function confirmPayment() {
+        const cardNum = document.getElementById('cardNumber').value.trim();
+        if(cardNum.length < 5) { showToast("Ingrese un número de tarjeta válido"); return; }
+        showToast(`✅ Pago exitoso por $${getCartTotal()}. Recibirás tus productos en 48h.`);
+        cart = [];
+        saveCart();
+        renderCart();
+        closeModal();
+        // cambiar a pestaña dashboard para notificar
+        document.querySelector('.nav-btn[data-page="dashboard"]').click();
+    }
+
+    // configurar eventos globales
+    document.addEventListener('DOMContentLoaded', () => {
+        loadCart();
+        renderMedicines();
+        renderInsurances();
+        initNavigation();
+        initResources();
+        initFeedback();
+        const proceedBtn = document.getElementById('proceedPaymentBtn');
+        if(proceedBtn) proceedBtn.addEventListener('click', openPaymentModal);
+        const confirmBtn = document.getElementById('confirmPaymentBtn');
+        const closeBtn = document.getElementById('closeModalBtn');
+        if(confirmBtn) confirmBtn.addEventListener('click', confirmPayment);
+        if(closeBtn) closeBtn.addEventListener('click', closeModal);
+        window.addEventListener('click', (e) => { if(e.target === paymentModal) closeModal(); });
+        // llamadas iniciales de render
+        renderCart();
+    });
+</script>
+</body>
+</html>
